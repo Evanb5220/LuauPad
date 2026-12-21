@@ -4,7 +4,31 @@
 
 LuauPad is a lightweight desktop app for practicing, running and debugging Luau without launching Roblox Studio. Write a few lines, set a breakpoint, or highlight unfamiliar syntax and look it up alongside your code.
 
-The editor runs locally. After the build, you can use the compiler, debugger and reference library offline. Autocomplete suggests names and signatures and closes brackets and blocks. It never generates code with AI.
+## [Download LuauPad v1.2.0 for macOS ↓](https://github.com/Evanb5220/LuauPad/releases/download/v1.2.0/LuauPad-v1.2.0-macOS-arm64.zip)
+
+**Apple silicon (M-series) · macOS 26 or later · 4.8 MB ZIP**
+
+[Release notes and SHA-256 checksum](https://github.com/Evanb5220/LuauPad/releases/tag/v1.2.0) · [Build from source](#build-from-source)
+
+### Install on Mac
+
+1. Download the ZIP above. If your browser hasn’t already extracted it, double-click the ZIP in Downloads.
+2. Drag **LuauPad.app** into **Applications**.
+3. Open LuauPad from Applications. The app includes the Luau runtime and StyLua, so you can start coding immediately.
+
+### If macOS blocks the first launch
+
+This build is ad hoc signed and hasn’t been notarized by Apple. If macOS says it can’t verify LuauPad, proceed only if you downloaded it from this repository and trust the app.
+
+1. Dismiss the warning after trying to open LuauPad.
+2. Go to **System Settings → Privacy & Security** and scroll down to **Security**.
+3. Find the message about LuauPad, click **Open Anyway**, and confirm with **Open** when prompted.
+
+This creates an exception for LuauPad only. If macOS says the app is damaged or will harm your Mac, stop and don’t open it. See [Apple’s guide to opening downloaded apps](https://support.apple.com/en-us/102445).
+
+## About LuauPad
+
+The compiler, debugger and reference library work offline. Autocomplete suggests names and signatures and closes brackets and blocks. It never generates code with AI.
 
 **Scope** — LuauPad runs standalone Luau. Roblox engine objects and services such as `Instance`, `game` and `Workspace` are unavailable.
 
@@ -12,7 +36,7 @@ The editor runs locally. After the build, you can use the compiler, debugger and
 
 ## Try it
 
-After [building the app](#build-from-source), open a script tab and run this example with **F5** or **Command/Ctrl + Enter**.
+Open a script tab and run this example with **F5** or **Command/Ctrl + Enter**.
 
 ```luau
 local function sum(nums: {number}): number
