@@ -12,6 +12,7 @@
 using namespace std;
 using J=nlohmann::json;
 using Clock=chrono::steady_clock;
+#include "lookup.hpp"
 void sendEvent(J j){cout<<j.dump(-1,' ',true,J::error_handler_t::replace)<<endl;}
 struct Source: Luau::FileResolver {
     string code;
@@ -129,6 +130,7 @@ int main(){
     try{
         string raw;if(!getline(cin,raw))return 1;
         auto req=J::parse(raw);string code=req.at("code");
+        if(req.value("op",string())=="lookup"){sendEvent(lookup::scan(code,req.at("from"),req.at("to")));return 0;}
         if(req.value("check",false)){analyze(code);return 0;}
         limit=size_t(req.value("memory",64))*1024*1024;
         remaining=req.value("output",2000);

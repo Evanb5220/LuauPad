@@ -85,7 +85,10 @@ class Host:
                     path=path[0]
                 Path(path).write_text(msg["code"],encoding="utf-8")
                 emit("saved",id=msg["id"],path=path,code=msg["code"])
-            elif op in ("run","check","format"):
+            elif op == "docs" and msg.get("topic") in ("syntax","types","library"):
+                import webbrowser
+                webbrowser.open("https://luau.org/"+msg["topic"]+"/")
+            elif op in ("run","check","format","lookup"):
                 start(op,msg)
             elif op == "reply" and "run" in jobs:
                 pipe=jobs["run"].stdin

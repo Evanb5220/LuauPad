@@ -104,7 +104,9 @@ class Host: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKNavigatio
                 }
                 try (m["code"] as! String).write(toFile:path,atomically:true,encoding:.utf8)
                 emit(["event":"saved","id":m["id"]!,"path":path,"code":m["code"]!])
-            case "run","check","format":try start(op,m)
+            case "docs":
+                if let topic=m["topic"] as? String, ["syntax","types","library"].contains(topic), let url=URL(string:"https://luau.org/"+topic+"/") {NSWorkspace.shared.open(url)}
+            case "run","check","format","lookup":try start(op,m)
             case "reply":
                 try stdinPipe?.fileHandleForWriting.write(contentsOf:Data(((m["text"] as! String)+"\n").utf8))
             case "stop":
