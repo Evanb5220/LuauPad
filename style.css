@@ -459,3 +459,288 @@ input[type="number"] {
 #fields label:last-child {
   grid-column: 1 / -1;
 }
+
+/* Syntax reference */
+.reference {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: var(--bg);
+  width: min(var(--shelf), 60vw);
+  border-left: 1px solid var(--line);
+  font-size: var(--reading);
+  min-width: 0;
+}
+.reference.wide {
+  width: 100%;
+  border: none;
+}
+body.reading #editor,
+body.reading aside,
+body.reading #grip,
+body.reading section,
+body.reading #format,
+body.reading #lookup {
+  display: none;
+}
+body.reading #tabs .tab.selected {
+  box-shadow: none;
+  color: var(--dim);
+  background: none;
+}
+.refTab {
+  height: 100%;
+  flex: none;
+}
+.refTab i {
+  margin-left: auto;
+}
+.refResize {
+  position: absolute;
+  left: -3px;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  cursor: col-resize;
+  z-index: 3;
+}
+.refResize:hover {
+  background: var(--blue);
+}
+.wide .refResize {
+  display: none;
+}
+.refTools,
+.refHeading,
+.refCodeBar,
+.refMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+}
+.refTools {
+  background: var(--panel);
+  padding: 5px 8px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--line);
+}
+.refTools button {
+  padding: 6px 7px;
+}
+.refTools button:first-child,
+.refTools button:nth-child(2),
+.refTools button:last-child,
+.refTools button:nth-child(4) {
+  font-size: 18px;
+  padding: 3px 6px;
+}
+.refSpace {
+  flex: 1;
+}
+.refBody {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+}
+.refRail {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 15px 12px 0;
+}
+.wide .refRail {
+  flex: 0 0 clamp(230px, 29%, 355px);
+  border-right: 1px solid var(--line);
+  background: var(--panel);
+}
+.refHeading {
+  margin: 0 3px 13px;
+}
+.refHeading span,
+.refDim,
+.refMeta,
+.refCodeBar {
+  color: var(--dim);
+  font-size: 0.87em;
+}
+#editor .keywordTip {
+  max-width: 290px;
+  line-height: 1.5;
+}
+.refRail input {
+  font: inherit;
+  background: var(--bg);
+  padding: 9px;
+  border-radius: 6px;
+  width: 100%;
+  min-width: 0;
+}
+.refList {
+  overflow: auto;
+  flex: 1;
+  margin: 6px -5px;
+  padding: 0 4px 16px;
+}
+.refGroup,
+.reference h4 {
+  font-weight: 600;
+  letter-spacing: 0.035em;
+  color: var(--blue);
+  margin: 1.45em 0 0.5em;
+  font-size: 0.86em;
+}
+.refGroup {
+  padding: 0 6px;
+  white-space: pre-wrap;
+}
+.refLink {
+  display: block;
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+  line-height: 1.38;
+  overflow-wrap: anywhere;
+  padding: 6px 8px;
+}
+.refLink.chosen {
+  color: var(--blue);
+  background: var(--hl);
+  box-shadow: inset 2px 0 var(--blue);
+}
+.reference article {
+  flex: 1;
+  overflow: auto;
+  padding: 17px 19px 36px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.wide article {
+  padding: 24px clamp(24px, 5vw, 90px) 60px;
+}
+.wide article > * {
+  max-width: 780px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.reference h1 {
+  font-size: 1.6em;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  margin-top: 0.5em;
+  margin-bottom: 0.45em;
+}
+.reference p {
+  margin-top: 0.5em;
+  margin-bottom: 0.8em;
+}
+.refLead {
+  font-size: 1.09em;
+  color: var(--fg);
+}
+.refMeta button {
+  color: var(--num);
+}
+.refCode {
+  margin: 13px 0;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  overflow: hidden;
+}
+.refCodeBar {
+  background: var(--panel);
+  padding: 4px 10px;
+  min-height: 30px;
+}
+.refCodeBar button {
+  color: var(--blue);
+  padding: 3px 5px;
+}
+.reference pre {
+  padding: 12px;
+  margin: 0;
+  overflow: auto;
+  font: 0.95em/1.55 var(--font);
+  tab-size: 4;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.ref-string {
+  color: var(--str);
+}
+.ref-keyword {
+  color: var(--kw);
+}
+.ref-number {
+  color: var(--num);
+}
+.ref-comment {
+  color: var(--comment);
+}
+.ref-builtin,
+.ref-type {
+  color: var(--blue);
+}
+.reference details {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+.reference summary {
+  cursor: pointer;
+  font-weight: 550;
+}
+.reference summary::marker {
+  color: var(--dim);
+}
+.refRelated {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.refRelated .refLink {
+  border: 1px solid var(--line);
+  width: auto;
+}
+.refDocs {
+  color: var(--blue);
+  font-size: 0.88em;
+  margin-top: 20px;
+  white-space: normal;
+  text-align: left;
+}
+.refLink small {
+  display: block;
+  color: var(--dim);
+  font-size: 0.9em;
+  margin-top: 3px;
+}
+.refTokens .refLink {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  align-items: baseline;
+}
+.refTokens code {
+  color: var(--num);
+  font-family: var(--font);
+  overflow-wrap: anywhere;
+}
+.lookupMenu {
+  position: fixed;
+  z-index: 20;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 22px #0004;
+  border-radius: 7px;
+  padding: 5px;
+}
+.lookupMenu button {
+  width: 100%;
+  padding: 7px 12px;
+}
+@media (max-width: 1000px) {
+  .tools span {
+    display: none;
+  }
+}

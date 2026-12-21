@@ -1,3 +1,4 @@
+import { reference, keywordHover } from "./reference.js";
 import { indentationGuides } from "./guides.js";
 import {
   EditorView,
@@ -354,6 +355,7 @@ function extensions(t) {
   return [
     setup(),
     indentationGuides(prefs.guides, lexer),
+    keywordHover,
     lang,
     colors,
     EditorState.tabSize.of(prefs.indent),
@@ -506,6 +508,7 @@ function persist() {
   if (!current) return;
   const session = JSON.stringify({
     prefs,
+    reference: library.state,
     height,
     collapsed,
     index: tabs.indexOf(current),
@@ -550,6 +553,7 @@ function renderTabs() {
   }
 }
 function select(t) {
+  library.script();
   if (current && view) {
     current.scroll = view.scrollDOM.scrollTop;
     current.state = view.state;
@@ -612,6 +616,7 @@ function save(as = false, t = current) {
   });
 }
 function jump(n, t = current) {
+  library.script();
   if (!tabs.includes(t)) return;
   if (current !== t) select(t);
   const p = view.state.doc.line(
@@ -727,6 +732,7 @@ function request(kind, data) {
   send(kind, data);
 }
 function format() {
+  if (library.expanded) return;
   if (run?.tab === current) return;
   formatting = { tab: current, code: current.code, id: ++serial };
   request("format", {
@@ -758,6 +764,7 @@ function refresh() {
   controls();
 }
 function execute(debug = false) {
+  library.script();
   if (run) {
     if (run.waiting === "paused") resume("continue");
     return;
@@ -841,6 +848,7 @@ function event(m) {
   }
   if (!run || run.stopping) return;
   if (m.event === "paused" || m.event === "input") {
+    library.script();
     run.elapsed += performance.now() - run.time;
     run.waiting = m.event;
     controls();
@@ -891,6 +899,7 @@ window.receive = (m) => {
         s = JSON.parse(m.session) || {};
       } catch {}
       Object.assign(prefs, s.prefs);
+      library.restore(s.reference);
       height = s.height || height;
       collapsed = !!s.collapsed;
       apply();
@@ -925,6 +934,10 @@ window.receive = (m) => {
       closing = null;
       break;
     case "failure":
+      if (kind === "lookup") {
+        library.finish(m);
+        break;
+      }
       panel();
       log(m.text, "error");
       closing = null;
@@ -950,10 +963,12 @@ window.receive = (m) => {
                 (checking?.id !== id || data.event !== "analysis")
               )
                 continue;
-              event(data);
+              if (kind === "lookup") library.finish(data);
+              else event(data);
             }
         }
       } else if (kind === "run") endRun();
+      else if (kind === "lookup" && m.status) library.finish({});
       else if (kind === "format") {
         if (m.status) {
           panel();
@@ -975,6 +990,13 @@ window.receive = (m) => {
     }
   }
 };
+const library = reference({
+  editor: () => view,
+  lexer,
+  persist,
+  send,
+  lookup: (params) => request("lookup", { ...params, id: ++serial }),
+});
 const buttons = [
   [
     "files",
@@ -1044,6 +1066,21 @@ const buttons = [
   ],
   [
     "options",
+    "lookup",
+    "Look Up Syntax • Ctrl/⌘ Shift L",
+    "M10 3a7 7 0 1 0 0 14 7 7 0 1 0 0-14M15 15l6 6M7 10h6M10 7v6",
+    library.inspect,
+  ],
+  [
+    "options",
+    "library",
+    "Syntax library",
+    "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14",
+    library.toggle,
+    "Library",
+  ],
+  [
+    "options",
     "format",
     "Format • Shift Alt F",
     "M3 5h17M8 10h10M8 15h12M3 20h12",
@@ -1085,7 +1122,8 @@ window.addEventListener(
           n: () => $("add").click(),
           o: () => send("open"),
           s: () => save(e.shiftKey),
-          w: () => closeTab(current),
+          w: () => (library.expanded ? library.close() : closeTab(current)),
+          l: e.shiftKey ? library.inspect : null,
           ",": settings,
           enter: () => (e.shiftKey ? stop(true) : execute()),
         }[k]

@@ -1,0 +1,1371 @@
+[
+  {
+    "id": "local",
+    "section": "First steps",
+    "title": "Local variables",
+    "syntax": "local name = value",
+    "brief": "Give a value a name within a block.",
+    "technical": "A local binding becomes visible after its declaration. Without an initializer its value is nil.",
+    "example": "local lives = 3\nprint(lives)",
+    "output": "3",
+    "pitfall": "Repeating local creates a new binding.",
+    "challenge": "Create a local score of 12 and print it.",
+    "hint": "Put the name before the equals sign.",
+    "solution": "local score = 12\nprint(score)",
+    "related": [
+      "assign",
+      "scope"
+    ]
+  },
+  {
+    "id": "assign",
+    "section": "First steps",
+    "title": "Assignment",
+    "syntax": "name = expression",
+    "brief": "Replace the value stored under a name.",
+    "technical": "Luau evaluates the right side before writing to the left side.",
+    "example": "local x = 3\nx = x + 4\nprint(x)",
+    "output": "7",
+    "pitfall": "Use == to compare values.",
+    "challenge": "Double a balance of 7 using ordinary assignment.",
+    "hint": "Read the old balance on the right.",
+    "solution": "local balance = 7\nbalance = balance * 2\nprint(balance)",
+    "related": [
+      "local",
+      "compound"
+    ]
+  },
+  {
+    "id": "name",
+    "section": "First steps",
+    "title": "Identifiers",
+    "syntax": "local playerScore = 0",
+    "brief": "Choose a name for a variable or function.",
+    "technical": "Names can contain letters, digits and underscores. The first character cannot be a digit.",
+    "example": "local redTeam = 4\nprint(redTeam)",
+    "output": "4",
+    "pitfall": "Names are case sensitive. RedTeam and redTeam differ.",
+    "challenge": "Name and print the number of laps remaining.",
+    "hint": "Try a descriptive two-word name.",
+    "solution": "local lapsLeft = 3\nprint(lapsLeft)",
+    "related": [
+      "local",
+      "underscore"
+    ]
+  },
+  {
+    "id": "comment",
+    "section": "First steps",
+    "title": "Comments",
+    "syntax": "-- text  or  --[[ text ]]",
+    "brief": "Leave notes that the runtime ignores.",
+    "technical": "Two hyphens start a line comment. Long brackets let a comment span lines.",
+    "example": "-- Prices are in coins.\nprint(8)",
+    "output": "8",
+    "pitfall": "A line comment hides everything after it on that line.",
+    "challenge": "Disable the first of two print statements.",
+    "hint": "Start its line with two hyphens.",
+    "solution": "-- print(1)\nprint(2)",
+    "related": [
+      "string",
+      "local"
+    ]
+  },
+  {
+    "id": "print",
+    "section": "First steps",
+    "title": "print",
+    "syntax": "print(value, ...) → ()",
+    "brief": "Send values to the output console.",
+    "technical": "Accepts any number of values and returns no results. LuauPad separates arguments with tabs.",
+    "example": "print(\"Roll\", 6)",
+    "output": "Roll\t6",
+    "pitfall": "Printing a function by name shows a reference.",
+    "challenge": "Print the result of 8 times 7.",
+    "hint": "Put the calculation inside the parentheses.",
+    "solution": "print(8 * 7)",
+    "related": [
+      "call",
+      "concat"
+    ]
+  },
+  {
+    "id": "number",
+    "section": "First steps",
+    "title": "Number literals",
+    "syntax": "42   0.5   1e3   0xFF",
+    "brief": "Write a numeric value directly.",
+    "technical": "Luau numbers use double precision. Scientific notation scales by powers of ten.",
+    "example": "print(1_000 + 2.5)",
+    "output": "1002.5",
+    "pitfall": "Very large integers can lose precision.",
+    "challenge": "Print 2500 using scientific notation.",
+    "hint": "Move the decimal point three places.",
+    "solution": "print(2.5e3)",
+    "related": [
+      "arithmetic",
+      "tonumber"
+    ]
+  },
+  {
+    "id": "string",
+    "section": "First steps",
+    "title": "String literals",
+    "syntax": "\"text\"   'text'   [[text]]",
+    "brief": "Store text in quotes or long brackets.",
+    "technical": "Strings are immutable sequences of bytes. Long brackets preserve ordinary backslashes.",
+    "example": "local name = \"Evan\"\nprint(name)",
+    "output": "Evan",
+    "pitfall": "Unquoted text is read as a name.",
+    "challenge": "Print a word that contains an apostrophe.",
+    "hint": "Use double quotes around it.",
+    "solution": "print(\"can't\")",
+    "related": [
+      "escape",
+      "concat"
+    ]
+  },
+  {
+    "id": "boolean",
+    "section": "First steps",
+    "title": "Booleans and truthiness",
+    "syntax": "true   false",
+    "brief": "Represent a yes or no value.",
+    "technical": "Only false and nil count as false in a condition. Zero and empty strings count as true.",
+    "example": "print(not not 0)",
+    "output": "true",
+    "pitfall": "The string \"false\" still counts as true.",
+    "challenge": "Check whether 8 is even.",
+    "hint": "Compare the remainder with zero.",
+    "solution": "print(8 % 2 == 0)",
+    "related": [
+      "nil",
+      "compare"
+    ]
+  },
+  {
+    "id": "nil",
+    "section": "First steps",
+    "title": "Missing values",
+    "syntax": "nil",
+    "brief": "Use nil to represent an absent value.",
+    "technical": "An uninitialized local reads as nil. Assigning nil to a table entry removes the key.",
+    "example": "local player\nprint(player)",
+    "output": "nil",
+    "pitfall": "Arithmetic on nil fails.",
+    "challenge": "Test whether a missing field is nil.",
+    "hint": "Use == nil after the field access.",
+    "solution": "local t: { [string]: number } = {}\nprint(t.gold == nil)",
+    "related": [
+      "boolean",
+      "optional"
+    ]
+  },
+  {
+    "id": "typefn",
+    "section": "First steps",
+    "title": "type and typeof",
+    "syntax": "type(value) → string   typeof(value) → string",
+    "brief": "Find out what kind of value you have at runtime.",
+    "technical": "Both functions return a type name. Hosts may give typeof more specific names for custom objects.",
+    "example": "print(type(7), typeof({}))",
+    "output": "number\ttable",
+    "pitfall": "A number in quotes has type string.",
+    "challenge": "Print the type of a comparison.",
+    "hint": "Put the comparison inside type().",
+    "solution": "print(type(4 > 2))",
+    "related": [
+      "boolean",
+      "annotations"
+    ]
+  },
+  {
+    "id": "arithmetic",
+    "section": "Operators",
+    "title": "Arithmetic operators",
+    "syntax": "a + b   a - b   a * b   a / b   a ^ b",
+    "brief": "Calculate sums, differences, products, quotients and powers.",
+    "technical": "Powers bind more tightly than multiplication. Parentheses override the default order.",
+    "example": "print(2 + 3 * 4)",
+    "output": "14",
+    "pitfall": "The caret raises a number to a power.",
+    "challenge": "Square the sum of 3 and 4.",
+    "hint": "Group the sum first.",
+    "solution": "print((3 + 4) ^ 2)",
+    "related": [
+      "divide",
+      "compound"
+    ]
+  },
+  {
+    "id": "divide",
+    "section": "Operators",
+    "title": "Floor division and modulo",
+    "syntax": "a // b   a % b",
+    "brief": "Split a quantity into complete groups and a remainder.",
+    "technical": "Floor division rounds toward negative infinity. The remainder equals a minus the floor quotient times b.",
+    "example": "print(17 // 5, 17 % 5)",
+    "output": "3\t2",
+    "pitfall": "Negative inputs can give a different quotient than truncation toward zero.",
+    "challenge": "Split 29 items into stacks of 6 and print the leftovers.",
+    "hint": "Use % for the leftovers.",
+    "solution": "print(29 // 6, 29 % 6)",
+    "related": [
+      "arithmetic",
+      "compare"
+    ]
+  },
+  {
+    "id": "compare",
+    "section": "Operators",
+    "title": "Comparisons",
+    "syntax": "==   ~=   <   <=   >   >=",
+    "brief": "Compare two values to get a boolean.",
+    "technical": "Equality checks values. For ordinary tables it checks whether both references identify the same table.",
+    "example": "print(3 ~= 4)",
+    "output": "true",
+    "pitfall": "Luau spells inequality ~=. A lone = assigns.",
+    "challenge": "Test whether 50 reaches a threshold of 50.",
+    "hint": "Include equality in the comparison.",
+    "solution": "print(50 >= 50)",
+    "related": [
+      "boolean",
+      "condition"
+    ]
+  },
+  {
+    "id": "logic",
+    "section": "Operators",
+    "title": "Logical operators",
+    "syntax": "a and b   a or b   not a",
+    "brief": "Combine conditions or choose a fallback.",
+    "technical": "and stops at a falsey left operand. or stops at a truthy one. Both return the selected operand.",
+    "example": "local name = nil\nprint(name or \"Guest\")",
+    "output": "Guest",
+    "pitfall": "An or fallback also replaces false.",
+    "challenge": "Check that 7 falls between 1 and 10 inclusive.",
+    "hint": "Join two comparisons with and.",
+    "solution": "local n = 7\nprint(n >= 1 and n <= 10)",
+    "related": [
+      "boolean",
+      "expression"
+    ]
+  },
+  {
+    "id": "compound",
+    "section": "Operators",
+    "title": "Compound assignment",
+    "syntax": "x += y   -=   *=   /=   //=   %=   ^=   ..=",
+    "brief": "Update a variable using its old value.",
+    "technical": "The target is evaluated once. Compound assignment is a statement and cannot be used as a value.",
+    "example": "local score = 10\nscore += 5\nprint(score)",
+    "output": "15",
+    "pitfall": "Initialize a numeric total before adding to it.",
+    "challenge": "Start with 100 coins, add 50 and spend 25.",
+    "hint": "Use += and -= on the same variable.",
+    "solution": "local coins = 100\ncoins += 50\ncoins -= 25\nprint(coins)",
+    "related": [
+      "assign",
+      "accumulator"
+    ]
+  },
+  {
+    "id": "concat",
+    "section": "Operators",
+    "title": "Concatenation",
+    "syntax": "text .. suffix",
+    "brief": "Join pieces of text into a new string.",
+    "technical": "Two dots combine strings or numbers. The ..= form updates a target.",
+    "example": "print(\"Level \" .. 3)",
+    "output": "Level 3",
+    "pitfall": "A single dot selects a field.",
+    "challenge": "Append an exclamation mark to a greeting.",
+    "hint": "Try ..= on a local string.",
+    "solution": "local s = \"Hi\"\ns ..= \"!\"\nprint(s)",
+    "related": [
+      "string",
+      "interpolation"
+    ]
+  },
+  {
+    "id": "length",
+    "section": "Operators",
+    "title": "Length operator",
+    "syntax": "#value",
+    "brief": "Count bytes in a string or find the end of a sequence.",
+    "technical": "For a dense array starting at 1 the result is its item count. Dictionaries have no such count.",
+    "example": "print(#{ 2, 4, 6 })",
+    "output": "3",
+    "pitfall": "A hole in an array makes # unreliable for counting.",
+    "challenge": "Print the byte length of Luau.",
+    "hint": "Apply # directly to the quoted word.",
+    "solution": "print(#\"Luau\")",
+    "related": [
+      "array",
+      "iteration"
+    ]
+  },
+  {
+    "id": "condition",
+    "section": "Decisions and loops",
+    "title": "If statements",
+    "syntax": "if test then … elseif test then … else … end",
+    "brief": "Choose one branch to execute.",
+    "technical": "Conditions run from top to bottom until the first truthy result. The final else is optional.",
+    "example": "local x = 5\nif x > 3 then\n    print(\"High\")\nelse\n    print(\"Low\")\nend",
+    "output": "High",
+    "pitfall": "Use elseif as one word to share the closing end.",
+    "challenge": "Print pass for a score of at least 60, otherwise retry.",
+    "hint": "Start with the inclusive comparison.",
+    "solution": "local score = 60\nif score >= 60 then\n    print(\"pass\")\nelse\n    print(\"retry\")\nend",
+    "related": [
+      "expression",
+      "compare"
+    ]
+  },
+  {
+    "id": "expression",
+    "section": "Decisions and loops",
+    "title": "If expressions",
+    "syntax": "if test then value else alternative",
+    "brief": "Choose a value directly inside another expression.",
+    "technical": "Only one branch is evaluated. Both outcomes are required and the expression has no closing end.",
+    "example": "local n = 2\nlocal label = if n == 1 then \"item\" else \"items\"\nprint(label)",
+    "output": "items",
+    "pitfall": "Leaving off else produces a syntax error.",
+    "challenge": "Assign the smaller of 4 and 9 to a local.",
+    "hint": "Compare the numbers before then.",
+    "solution": "local small = if 4 < 9 then 4 else 9\nprint(small)",
+    "related": [
+      "condition",
+      "logic"
+    ]
+  },
+  {
+    "id": "scope",
+    "section": "Decisions and loops",
+    "title": "Blocks and scope",
+    "syntax": "do … end",
+    "brief": "Group statements and limit where a local name is visible.",
+    "technical": "A nested block can read enclosing locals. Its own names disappear on exit.",
+    "example": "local x = 2\ndo\n    local bonus = 3\n    x += bonus\nend\nprint(x)",
+    "output": "5",
+    "pitfall": "A local declared inside a loop is unavailable after it.",
+    "challenge": "Add a temporary tax of 2 to a price of 8.",
+    "hint": "Declare price outside the block.",
+    "solution": "local price = 8\ndo\n    local tax = 2\n    price += tax\nend\nprint(price)",
+    "related": [
+      "local",
+      "shadow"
+    ]
+  },
+  {
+    "id": "numeric",
+    "section": "Decisions and loops",
+    "title": "Numeric for loops",
+    "syntax": "for i = start, limit, step do … end",
+    "brief": "Repeat over a range of numbers.",
+    "technical": "The default step is 1. The loop includes the limit if a step reaches it.",
+    "example": "for i = 1, 3 do\n    print(i)\nend",
+    "output": "1\n2\n3",
+    "pitfall": "Counting downward requires a negative step.",
+    "challenge": "Print 6, 4 and 2 on separate lines.",
+    "hint": "Start at 6 and step by negative two.",
+    "solution": "for i = 6, 2, -2 do\n    print(i)\nend",
+    "related": [
+      "while",
+      "iteration"
+    ]
+  },
+  {
+    "id": "while",
+    "section": "Decisions and loops",
+    "title": "While loops",
+    "syntax": "while condition do … end",
+    "brief": "Repeat as long as a condition holds.",
+    "technical": "The condition is checked before every pass. The body may run zero times.",
+    "example": "local n = 2\nwhile n > 0 do\n    print(n)\n    n -= 1\nend",
+    "output": "2\n1",
+    "pitfall": "A condition that never changes can run forever.",
+    "challenge": "Double 3 until it reaches at least 20.",
+    "hint": "Update the value inside the loop.",
+    "solution": "local n = 3\nwhile n < 20 do\n    n *= 2\nend\nprint(n)",
+    "related": [
+      "repeat",
+      "break"
+    ]
+  },
+  {
+    "id": "repeat",
+    "section": "Decisions and loops",
+    "title": "Repeat until",
+    "syntax": "repeat … until condition",
+    "brief": "Run a block at least once.",
+    "technical": "The exit test runs after each pass and can read locals declared in the body.",
+    "example": "local n = 0\nrepeat\n    n += 1\nuntil n == 3\nprint(n)",
+    "output": "3",
+    "pitfall": "A true condition stops the loop.",
+    "challenge": "Halve 16 repeatedly until it reaches 2.",
+    "hint": "Use a division assignment before until.",
+    "solution": "local n = 16\nrepeat\n    n /= 2\nuntil n <= 2\nprint(n)",
+    "related": [
+      "while",
+      "condition"
+    ]
+  },
+  {
+    "id": "break",
+    "section": "Decisions and loops",
+    "title": "Breaking a loop",
+    "syntax": "break",
+    "brief": "Leave the nearest loop immediately.",
+    "technical": "Execution continues after the closing statement of the innermost loop.",
+    "example": "for i = 1, 5 do\n    if i == 3 then\n        break\n    end\n    print(i)\nend",
+    "output": "1\n2",
+    "pitfall": "Breaking an inner loop leaves the outer loop running.",
+    "challenge": "Print numbers from 1 through 4 and stop before 5.",
+    "hint": "Test the number before printing.",
+    "solution": "for i = 1, 10 do\n    if i == 5 then\n        break\n    end\n    print(i)\nend",
+    "related": [
+      "continue",
+      "search"
+    ]
+  },
+  {
+    "id": "continue",
+    "section": "Decisions and loops",
+    "title": "Skipping an iteration",
+    "syntax": "continue",
+    "brief": "Skip the rest of the current pass.",
+    "technical": "A for loop advances to its next value. A while loop checks its condition again.",
+    "example": "for i = 1, 4 do\n    if i % 2 == 1 then\n        continue\n    end\n    print(i)\nend",
+    "output": "2\n4",
+    "pitfall": "Skipping a while loop update can prevent termination.",
+    "challenge": "Print 1 through 4 except 3.",
+    "hint": "Continue when i equals 3.",
+    "solution": "for i = 1, 4 do\n    if i == 3 then\n        continue\n    end\n    print(i)\nend",
+    "related": [
+      "break",
+      "numeric"
+    ]
+  },
+  {
+    "id": "function",
+    "section": "Functions",
+    "title": "Local functions",
+    "syntax": "local function name(args) … end",
+    "brief": "Give a reusable block of code a local name.",
+    "technical": "The name is visible inside the function body, so the function can call itself.",
+    "example": "local function greet()\n    print(\"Hello\")\nend\ngreet()",
+    "output": "Hello",
+    "pitfall": "Declaring a function alone never runs its body.",
+    "challenge": "Define and call a function that prints Ready.",
+    "hint": "Add a separate call after end.",
+    "solution": "local function ready()\n    print(\"Ready\")\nend\nready()",
+    "related": [
+      "call",
+      "parameter"
+    ]
+  },
+  {
+    "id": "parameter",
+    "section": "Functions",
+    "title": "Parameters and arguments",
+    "syntax": "function name(parameter) … end",
+    "brief": "Receive values from the caller through local names.",
+    "technical": "Arguments bind to parameters in order. Missing arguments supply nil at runtime.",
+    "example": "local function twice(n: number)\n    return n * 2\nend\nprint(twice(4))",
+    "output": "8",
+    "pitfall": "Renaming a parameter does not rename the caller’s variable.",
+    "challenge": "Define a function that subtracts its second argument from its first.",
+    "hint": "Use two parameters separated by a comma.",
+    "solution": "local function diff(a: number, b: number)\n    return a - b\nend\nprint(diff(9, 4))",
+    "related": [
+      "call",
+      "return"
+    ]
+  },
+  {
+    "id": "call",
+    "section": "Functions",
+    "title": "Function calls and references",
+    "syntax": "name(argument)",
+    "brief": "Call a function to run it or pass its name around as a value.",
+    "technical": "A reference holds the function itself. Adding parentheses invokes it and produces its results.",
+    "example": "local function roll()\n    return 6\nend\nlocal action = roll\nprint(type(action))\nprint(action())",
+    "output": "function\n6",
+    "pitfall": "print(roll) displays a function reference.",
+    "challenge": "Save a function returning 21 under another name and print its result.",
+    "hint": "Assign without parentheses, then call with them.",
+    "solution": "local function total()\n    return 21\nend\nlocal f = total\nprint(f())",
+    "related": [
+      "function",
+      "return"
+    ]
+  },
+  {
+    "id": "return",
+    "section": "Functions",
+    "title": "Return statements",
+    "syntax": "return expression",
+    "brief": "Send a result back to the caller.",
+    "technical": "Execution leaves the current function immediately. A bare return sends zero results.",
+    "example": "local function add(a: number, b: number)\n    return a + b\nend\nprint(add(3, 5))",
+    "output": "8",
+    "pitfall": "Returning the input table instead of a computed total gives the caller the table.",
+    "challenge": "Return the square of 6 from a function.",
+    "hint": "Put the multiplication after return.",
+    "solution": "local function square(n: number)\n    return n * n\nend\nprint(square(6))",
+    "related": [
+      "multiple",
+      "early"
+    ]
+  },
+  {
+    "id": "multiple",
+    "section": "Functions",
+    "title": "Multiple results",
+    "syntax": "local a, b = f()",
+    "brief": "Receive several values from a single call.",
+    "technical": "The last call in an expression list can contribute several results. An earlier call contributes one.",
+    "example": "local function bounds()\n    return 2, 8\nend\nlocal low, high = bounds()\nprint(high - low)",
+    "output": "6",
+    "pitfall": "Parentheses around a call can reduce it to one result.",
+    "challenge": "Return quotient and remainder for 13 divided by 4.",
+    "hint": "Return two expressions separated by a comma.",
+    "solution": "local function split()\n    return 13 // 4, 13 % 4\nend\nlocal q, r = split()\nprint(q, r)",
+    "related": [
+      "return",
+      "swap"
+    ]
+  },
+  {
+    "id": "anonymous",
+    "section": "Functions",
+    "title": "Anonymous functions",
+    "syntax": "function(args) … end",
+    "brief": "Create a function as an expression.",
+    "technical": "Store it in a variable or pass it directly as a callback.",
+    "example": "local double = function(x: number)\n    return x * 2\nend\nprint(double(5))",
+    "output": "10",
+    "pitfall": "A callback usually expects a function value rather than its result.",
+    "challenge": "Store a function that adds 1 in a variable and call it.",
+    "hint": "Start with local nextValue = function.",
+    "solution": "local nextValue = function(x: number)\n    return x + 1\nend\nprint(nextValue(9))",
+    "related": [
+      "call",
+      "closure"
+    ]
+  },
+  {
+    "id": "varargs",
+    "section": "Functions",
+    "title": "Variable arguments",
+    "syntax": "function f(...) … end",
+    "brief": "Accept a varying number of extra arguments.",
+    "technical": "The three dots expand to the remaining arguments. select with \"#\" counts them, including nil values.",
+    "example": "local function count(...)\n    return select(\"#\", ...)\nend\nprint(count(1, 2, 3))",
+    "output": "3",
+    "pitfall": "The dots are available only inside a variadic function.",
+    "challenge": "Count the arguments 1, nil and 3.",
+    "hint": "Use select rather than the length of a table.",
+    "solution": "local function size(...)\n    return select(\"#\", ...)\nend\nprint(size(1, nil, 3))",
+    "related": [
+      "multiple",
+      "length"
+    ]
+  },
+  {
+    "id": "shadow",
+    "section": "Functions",
+    "title": "Variable shadowing",
+    "syntax": "local x = …; do local x = … end",
+    "brief": "Reuse a name inside a narrower scope.",
+    "technical": "The inner declaration hides the outer binding until its block ends.",
+    "example": "local x = 1\ndo\n    local x = 2\n    print(x)\nend\nprint(x)",
+    "output": "2\n1",
+    "pitfall": "An accidental second local can leave the outer value unchanged.",
+    "challenge": "Show an inner color and then the original color.",
+    "hint": "Declare color twice in different blocks.",
+    "solution": "local color = \"red\"\ndo\n    local color = \"blue\"\n    print(color)\nend\nprint(color)",
+    "related": [
+      "scope",
+      "assign"
+    ]
+  },
+  {
+    "id": "closure",
+    "section": "Functions",
+    "title": "Closures",
+    "syntax": "local function outer() return function() … end end",
+    "brief": "Keep access to an enclosing variable after its block ends.",
+    "technical": "A nested function captures the binding. Repeated calls can update the same stored state.",
+    "example": "local function make()\n    local n = 0\n    return function()\n        n += 1\n        return n\n    end\nend\nlocal nextId = make()\nprint(nextId(), nextId())",
+    "output": "1\t2",
+    "pitfall": "Calling the factory each time creates fresh state.",
+    "challenge": "Create a function that remembers a starting value of 10 and adds 2 per call.",
+    "hint": "Keep the value outside the returned function.",
+    "solution": "local function make()\n    local x = 10\n    return function()\n        x += 2\n        return x\n    end\nend\nlocal f = make()\nprint(f(), f())",
+    "related": [
+      "anonymous",
+      "counter"
+    ]
+  },
+  {
+    "id": "table",
+    "section": "Tables and iteration",
+    "title": "Table constructors",
+    "syntax": "local t = { … }",
+    "brief": "Put several values into one container.",
+    "technical": "Tables associate keys with values. Two names can point to the same mutable table.",
+    "example": "local t = { 8 }\nlocal alias = t\nalias[1] = 5\nprint(t[1])",
+    "output": "5",
+    "pitfall": "Assigning a table to another variable shares it.",
+    "challenge": "Create a table and modify it through a second name.",
+    "hint": "Assign the existing table directly.",
+    "solution": "local a = { 1 }\nlocal b = a\nb[1] = 9\nprint(a[1])",
+    "related": [
+      "array",
+      "dictionary"
+    ]
+  },
+  {
+    "id": "array",
+    "section": "Tables and iteration",
+    "title": "Arrays and indexing",
+    "syntax": "items[index]",
+    "brief": "Read or replace an item at a numbered position.",
+    "technical": "List fields start at 1. A dense sequence has no gaps between the first and last item.",
+    "example": "local items = { \"red\", \"green\", \"blue\" }\nprint(items[2])",
+    "output": "green",
+    "pitfall": "Index zero usually reads nil.",
+    "challenge": "Print the last item in a three-item list.",
+    "hint": "Use the length as the index.",
+    "solution": "local a = { 2, 3, 8 }\nprint(a[#a])",
+    "related": [
+      "length",
+      "insert"
+    ]
+  },
+  {
+    "id": "dictionary",
+    "section": "Tables and iteration",
+    "title": "Dictionaries and fields",
+    "syntax": "t.key   t[key]",
+    "brief": "Find values by a descriptive key.",
+    "technical": "Dot syntax uses a literal field name. Brackets evaluate an expression to get the key.",
+    "example": "local prices = { apple = 4 }\nlocal fruit = \"apple\"\nprint(prices[fruit])",
+    "output": "4",
+    "pitfall": "prices.fruit searches for the literal key fruit.",
+    "challenge": "Store and read a key containing a space.",
+    "hint": "Use brackets around a quoted key.",
+    "solution": "local t = { [\"red apple\"] = 6 }\nprint(t[\"red apple\"])",
+    "related": [
+      "table",
+      "nestedTable"
+    ]
+  },
+  {
+    "id": "nestedTable",
+    "section": "Tables and iteration",
+    "title": "Nested tables",
+    "syntax": "t.row.field   grid[i][j]",
+    "brief": "Store a table inside another table.",
+    "technical": "Each lookup yields the container for the next lookup.",
+    "example": "local grid = { { 1, 2 }, { 3, 4 } }\nprint(grid[2][1])",
+    "output": "3",
+    "pitfall": "Indexing through a missing row raises an error.",
+    "challenge": "Read a health field from a nested player record.",
+    "hint": "Use two dot accesses.",
+    "solution": "local game = { player = { health = 80 } }\nprint(game.player.health)",
+    "related": [
+      "dictionary",
+      "nested"
+    ]
+  },
+  {
+    "id": "iteration",
+    "section": "Tables and iteration",
+    "title": "Generalized iteration",
+    "syntax": "for key, value in items do … end",
+    "brief": "Visit the entries in a table directly.",
+    "technical": "The first loop name receives a key and the second receives its value. Dense list entries come first in increasing order.",
+    "example": "local nums = { 3, 8 }\nfor i, value in nums do\n    print(i, value)\nend",
+    "output": "1\t3\n2\t8",
+    "pitfall": "With a single variable you get keys, not values.",
+    "challenge": "Print the square of every value in {2, 5}.",
+    "hint": "Keep the second loop variable.",
+    "solution": "for _, v in { 2, 5 } do\n    print(v * v)\nend",
+    "related": [
+      "underscore",
+      "pairs"
+    ]
+  },
+  {
+    "id": "underscore",
+    "section": "Tables and iteration",
+    "title": "Unused names",
+    "syntax": "for _, value in items do … end",
+    "brief": "Mark a value you intend to ignore.",
+    "technical": "The underscore is a normal identifier. Its position still consumes a result.",
+    "example": "for _, name in { \"Ada\", \"Sam\" } do\n    print(name)\nend",
+    "output": "Ada\nSam",
+    "pitfall": "Leaving out the first name changes which result you receive.",
+    "challenge": "Keep only the second result of a function.",
+    "hint": "Put _ in the first assignment slot.",
+    "solution": "local function pair()\n    return 1, 9\nend\nlocal _, second = pair()\nprint(second)",
+    "related": [
+      "iteration",
+      "multiple"
+    ]
+  },
+  {
+    "id": "pairs",
+    "section": "Tables and iteration",
+    "title": "pairs and ipairs",
+    "syntax": "pairs(t)   ipairs(t) → iterator, state, initial key",
+    "brief": "Choose how to walk a table.",
+    "technical": "pairs visits keys in unspecified order. ipairs walks integer indices from 1 to the first missing entry.",
+    "example": "local t = { 6, 8 }\nfor i, v in ipairs(t) do\n    print(i, v)\nend",
+    "output": "1\t6\n2\t8",
+    "pitfall": "Dictionary order is never guaranteed by pairs.",
+    "challenge": "Count the fields in a dictionary.",
+    "hint": "Increment a counter for every key from pairs.",
+    "solution": "local count = 0\nfor _ in pairs({ a = 1, b = 2 }) do\n    count += 1\nend\nprint(count)",
+    "related": [
+      "iteration",
+      "counter"
+    ]
+  },
+  {
+    "id": "method",
+    "section": "Tables and iteration",
+    "title": "Method calls",
+    "syntax": "object:method(args)",
+    "brief": "Pass an object as the first argument of its own function.",
+    "technical": "The colon supplies the receiver to the method. A colon definition names that argument self.",
+    "example": "local s = \"luau\"\nprint(s:upper())",
+    "output": "LUAU",
+    "pitfall": "Passing the receiver again shifts the remaining arguments.",
+    "challenge": "Take the first three characters of a string with a method.",
+    "hint": "Call sub after a colon.",
+    "solution": "local s = \"Roblox\"\nprint(s:sub(1, 3))",
+    "related": [
+      "sub",
+      "call"
+    ]
+  },
+  {
+    "id": "escape",
+    "section": "Strings and conversion",
+    "title": "Escape sequences",
+    "syntax": "\\n   \\t   \\\"   \\\\",
+    "brief": "Include special characters inside quoted strings.",
+    "technical": "A backslash changes how the next character is interpreted. A doubled backslash produces one literal backslash.",
+    "example": "print(\"first\\nsecond\")",
+    "output": "first\nsecond",
+    "pitfall": "Long bracket strings preserve escape sequences literally.",
+    "challenge": "Print two words separated by a tab.",
+    "hint": "Use a backslash followed by t.",
+    "solution": "print(\"left\\tright\")",
+    "related": [
+      "string",
+      "interpolation"
+    ]
+  },
+  {
+    "id": "interpolation",
+    "section": "Strings and conversion",
+    "title": "String interpolation",
+    "syntax": "`Score {score}`",
+    "brief": "Insert calculated values into a string.",
+    "technical": "Backticks create an interpolated string. Braces hold expressions converted to text at runtime.",
+    "example": "local n = 4\nprint(`Double {n * 2}`)",
+    "output": "Double 8",
+    "pitfall": "Ordinary quotes display the braces literally.",
+    "challenge": "Print a greeting containing a name variable.",
+    "hint": "Place the name expression inside braces.",
+    "solution": "local name = \"Ada\"\nprint(`Hi {name}`)",
+    "related": [
+      "concat",
+      "tostring"
+    ]
+  },
+  {
+    "id": "tonumber",
+    "section": "Strings and conversion",
+    "title": "tonumber",
+    "syntax": "tonumber(text, base?) → number?",
+    "brief": "Convert numeric text into a number.",
+    "technical": "An optional base from 2 through 36 controls integer parsing. Invalid numeric text returns nil.",
+    "example": "print(tonumber(\"101\", 2))",
+    "output": "5",
+    "pitfall": "Check for nil before using the result in arithmetic.",
+    "challenge": "Convert hexadecimal FF to decimal.",
+    "hint": "Use base 16.",
+    "solution": "print(tonumber(\"FF\", 16))",
+    "related": [
+      "tostring",
+      "optional"
+    ]
+  },
+  {
+    "id": "tostring",
+    "section": "Strings and conversion",
+    "title": "tostring",
+    "syntax": "tostring(value) → string",
+    "brief": "Convert a value into its text representation.",
+    "technical": "Returns text suitable for display. A table can supply a custom conversion through its metatable.",
+    "example": "print(\"Active = \" .. tostring(true))",
+    "output": "Active = true",
+    "pitfall": "Converting a plain table does not list its contents.",
+    "challenge": "Show false after a label.",
+    "hint": "Convert the boolean before joining it.",
+    "solution": "print(\"Paused = \" .. tostring(false))",
+    "related": [
+      "concat",
+      "typefn"
+    ]
+  },
+  {
+    "id": "sub",
+    "section": "Strings and conversion",
+    "title": "string.sub",
+    "syntax": "string.sub(s, first, last?) → string",
+    "brief": "Extract a range of bytes from text.",
+    "technical": "Both ends are inclusive. A negative position counts backward from the end and the default last position is -1.",
+    "example": "print(string.sub(\"LuauPad\", 5))",
+    "output": "Pad",
+    "pitfall": "Byte boundaries may split a multibyte character.",
+    "challenge": "Extract the last three letters of script.",
+    "hint": "Use a negative starting position.",
+    "solution": "print(string.sub(\"script\", -3))",
+    "related": [
+      "method",
+      "find"
+    ]
+  },
+  {
+    "id": "find",
+    "section": "Strings and conversion",
+    "title": "string.find",
+    "syntax": "string.find(s, pattern, start?, plain?) → start, finish, ... or nil",
+    "brief": "Locate a match in a string.",
+    "technical": "The optional starting byte defaults to 1. Set plain to true to treat punctuation literally. Captures follow the inclusive bounds.",
+    "example": "print(string.find(\"a.b\", \".\", 1, true))",
+    "output": "2\t2",
+    "pitfall": "A dot normally matches any character in a pattern.",
+    "challenge": "Locate the word Pad in LuauPad.",
+    "hint": "Use the two return positions.",
+    "solution": "print(string.find(\"LuauPad\", \"Pad\"))",
+    "related": [
+      "sub",
+      "multiple"
+    ]
+  },
+  {
+    "id": "split",
+    "section": "Strings and conversion",
+    "title": "string.split",
+    "syntax": "string.split(s, separator?) → {string}",
+    "brief": "Break text into parts using a delimiter.",
+    "technical": "The default delimiter is a comma. Consecutive delimiters can create empty fields.",
+    "example": "local parts = string.split(\"red/blue\", \"/\")\nprint(parts[2])",
+    "output": "blue",
+    "pitfall": "The delimiter is literal text, not a pattern.",
+    "challenge": "Count the fields in a,b,c.",
+    "hint": "Take the length of the returned array.",
+    "solution": "print(#string.split(\"a,b,c\", \",\"))",
+    "related": [
+      "join",
+      "length"
+    ]
+  },
+  {
+    "id": "format",
+    "section": "Strings and conversion",
+    "title": "string.format",
+    "syntax": "string.format(template, ...) → string",
+    "brief": "Control the appearance of numbers and text.",
+    "technical": "Each placeholder consumes an argument. %.2f formats a decimal with two fractional digits.",
+    "example": "print(string.format(\"%.2f\", 4.5))",
+    "output": "4.50",
+    "pitfall": "Write %% to include a literal percent sign.",
+    "challenge": "Show 7 as three digits with leading zeros.",
+    "hint": "Use the integer placeholder %03d.",
+    "solution": "print(string.format(\"%03d\", 7))",
+    "related": [
+      "interpolation",
+      "tostring"
+    ]
+  },
+  {
+    "id": "random",
+    "section": "Standard library",
+    "title": "math.random",
+    "syntax": "math.random(low?, high?) → number",
+    "brief": "Draw a pseudorandom number.",
+    "technical": "No arguments gives a fraction in [0, 1). One integer sets an inclusive upper bound starting at 1. Two set both inclusive bounds.",
+    "example": "local roll = math.random(1, 6)\nprint(roll >= 1 and roll <= 6)",
+    "output": "true",
+    "pitfall": "The lower bound must not exceed the upper bound.",
+    "challenge": "Choose a random item from a list of three colors.",
+    "hint": "Generate an index from 1 through the list length.",
+    "solution": "local colors = { \"red\", \"green\", \"blue\" }\nprint(colors[math.random(#colors)])",
+    "related": [
+      "array",
+      "numeric"
+    ]
+  },
+  {
+    "id": "round",
+    "section": "Standard library",
+    "title": "math.floor, math.ceil and math.round",
+    "syntax": "math.floor(x) → number\nmath.ceil(x) → number\nmath.round(x) → number",
+    "brief": "Round a number down, up or to the nearest integer.",
+    "technical": "floor moves toward negative infinity, ceil toward positive infinity and round sends ties away from zero.",
+    "example": "print(math.floor(-1.5), math.ceil(-1.5), math.round(-1.5))",
+    "output": "-2\t-1\t-2",
+    "pitfall": "Flooring a negative fraction can increase its magnitude.",
+    "challenge": "Find the number of six-seat cars for 13 riders.",
+    "hint": "Round the quotient upward.",
+    "solution": "print(math.ceil(13 / 6))",
+    "related": [
+      "divide",
+      "clamp"
+    ]
+  },
+  {
+    "id": "clamp",
+    "section": "Standard library",
+    "title": "math.clamp",
+    "syntax": "math.clamp(x, low, high) → number",
+    "brief": "Keep a value inside a range.",
+    "technical": "Returns the nearest bound when outside the interval and x otherwise.",
+    "example": "print(math.clamp(120, 0, 100))",
+    "output": "100",
+    "pitfall": "Reversing the bounds causes an error.",
+    "challenge": "Keep a negative health value within 0 to 50.",
+    "hint": "Use zero as the lower bound.",
+    "solution": "print(math.clamp(-7, 0, 50))",
+    "related": [
+      "minmax",
+      "condition"
+    ]
+  },
+  {
+    "id": "minmax",
+    "section": "Standard library",
+    "title": "math.min and math.max",
+    "syntax": "math.min(x, ...) → number\nmath.max(x, ...) → number",
+    "brief": "Pick the smallest or largest of several numbers.",
+    "technical": "These functions take one or more numeric arguments. math.max picks the largest.",
+    "example": "print(math.max(9, 2, 15))",
+    "output": "15",
+    "pitfall": "Passing a whole table as a single argument fails.",
+    "challenge": "Find the smallest time among 12, 14 and 9.",
+    "hint": "Pass three separate arguments.",
+    "solution": "print(math.min(12, 14, 9))",
+    "related": [
+      "clamp",
+      "arithmetic"
+    ]
+  },
+  {
+    "id": "abs",
+    "section": "Standard library",
+    "title": "math.abs",
+    "syntax": "math.abs(x) → number",
+    "brief": "Measure distance from zero.",
+    "technical": "The absolute value removes a negative sign and preserves a nonnegative input.",
+    "example": "print(math.abs(-8))",
+    "output": "8",
+    "pitfall": "Taking absolute values before subtracting can lose direction too early.",
+    "challenge": "Measure the distance between -3 and 4.",
+    "hint": "Subtract first.",
+    "solution": "print(math.abs(-3 - 4))",
+    "related": [
+      "arithmetic",
+      "minmax"
+    ]
+  },
+  {
+    "id": "sqrt",
+    "section": "Standard library",
+    "title": "math.sqrt",
+    "syntax": "math.sqrt(x) → number",
+    "brief": "Find the nonnegative square root.",
+    "technical": "For nonnegative x the result multiplied by itself approximates x. Negative inputs yield NaN.",
+    "example": "print(math.sqrt(81))",
+    "output": "9",
+    "pitfall": "Comparing floating point results for exact equality can be misleading.",
+    "challenge": "Compute the hypotenuse with sides 3 and 4.",
+    "hint": "Take the square root of the sum of squares.",
+    "solution": "print(math.sqrt(3 ^ 2 + 4 ^ 2))",
+    "related": [
+      "abs",
+      "arithmetic"
+    ]
+  },
+  {
+    "id": "insert",
+    "section": "Standard library",
+    "title": "table.insert",
+    "syntax": "table.insert(list, position?, value) → ()",
+    "brief": "Append an entry or insert at a position.",
+    "technical": "The two-argument form appends. The three-argument form shifts later entries up one slot.",
+    "example": "local t = { \"a\", \"c\" }\ntable.insert(t, 2, \"b\")\nprint(t[2])",
+    "output": "b",
+    "pitfall": "Assigning the result back to the list loses the list.",
+    "challenge": "Append 9 to a list containing 2 and print its length.",
+    "hint": "Use the two-argument form.",
+    "solution": "local a = { 2 }\ntable.insert(a, 9)\nprint(#a)",
+    "related": [
+      "remove",
+      "array"
+    ]
+  },
+  {
+    "id": "remove",
+    "section": "Standard library",
+    "title": "table.remove",
+    "syntax": "table.remove(list, position?) → value?",
+    "brief": "Take an item out of an array.",
+    "technical": "Defaults to the last position. Following entries shift down to fill a removed slot.",
+    "example": "local a = { 5, 8, 9 }\nprint(table.remove(a, 2))\nprint(a[2])",
+    "output": "8\n9",
+    "pitfall": "Removing items while iterating forward can skip an item.",
+    "challenge": "Use a list as a stack and pop the top value.",
+    "hint": "Omit the position.",
+    "solution": "local stack = { 1, 2, 3 }\nprint(table.remove(stack))",
+    "related": [
+      "insert",
+      "array"
+    ]
+  },
+  {
+    "id": "join",
+    "section": "Standard library",
+    "title": "table.concat",
+    "syntax": "table.concat(list, separator?, first?, last?) → string",
+    "brief": "Join list entries into one string.",
+    "technical": "Joins strings or numbers from first to last, defaulting to the whole list and an empty separator.",
+    "example": "print(table.concat({ \"a\", \"b\" }, \"-\"))",
+    "output": "a-b",
+    "pitfall": "A nil entry in the chosen range causes an error.",
+    "challenge": "Join the last two words of a three-word list with a space.",
+    "hint": "Set first to 2 and last to 3.",
+    "solution": "print(table.concat({ \"a\", \"nice\", \"day\" }, \" \", 2, 3))",
+    "related": [
+      "split",
+      "concat"
+    ]
+  },
+  {
+    "id": "sort",
+    "section": "Standard library",
+    "title": "table.sort",
+    "syntax": "table.sort(list, less?) → ()",
+    "brief": "Reorder an array in place.",
+    "technical": "An optional comparator returns true when its first argument belongs before the second. Default order uses less than.",
+    "example": "local a = { 3, 1, 2 }\ntable.sort(a)\nprint(table.concat(a, \",\"))",
+    "output": "1,2,3",
+    "pitfall": "Using <= breaks the strict ordering contract.",
+    "challenge": "Sort 3, 1 and 2 in descending order.",
+    "hint": "Pass a function comparing with >.",
+    "solution": "local a = { 3, 1, 2 }\ntable.sort(a, function(x, y)\n    return x > y\nend)\nprint(table.concat(a, \",\"))",
+    "related": [
+      "anonymous",
+      "array"
+    ]
+  },
+  {
+    "id": "annotations",
+    "section": "Types and errors",
+    "title": "Type annotations",
+    "syntax": "local name: Type = value",
+    "brief": "Describe what kind of value a variable, parameter or function result should have.",
+    "technical": "The type checker compares uses with the annotation. The VM does not convert values to fit the annotation. Braces around a type, as in {number}, describe an array of that type.",
+    "example": "local speed: number = 12\nprint(speed)",
+    "output": "12",
+    "pitfall": "Writing a type after a colon does not initialize a value.",
+    "challenge": "Write a function with a numeric parameter and boolean result.",
+    "hint": "Put the result annotation after the parameter list.",
+    "solution": "local function positive(n: number): boolean\n    return n > 0\nend\nprint(positive(4))",
+    "related": [
+      "alias",
+      "typefn"
+    ]
+  },
+  {
+    "id": "optional",
+    "section": "Types and errors",
+    "title": "Optional types",
+    "syntax": "T?",
+    "brief": "Allow a missing value as well as a value of type T.",
+    "technical": "A question mark adds nil to the accepted types. Checking against nil narrows the type in that branch.",
+    "example": "local n: number? = tonumber(\"5\")\nif n ~= nil then\n    print(n + 1)\nend",
+    "output": "6",
+    "pitfall": "Adding to an optional number before checking it can fail.",
+    "challenge": "Convert invalid text and show zero as a fallback.",
+    "hint": "Combine tonumber with or.",
+    "solution": "local n: number? = tonumber(\"oops\")\nprint(n or 0)",
+    "related": [
+      "union",
+      "nil"
+    ]
+  },
+  {
+    "id": "alias",
+    "section": "Types and errors",
+    "title": "Type aliases",
+    "syntax": "type Name = Type",
+    "brief": "Give a reusable name to a type.",
+    "technical": "A type alias exists during analysis. It creates no runtime table or constructor.",
+    "example": "type Point = { x: number, y: number }\nlocal p: Point = { x = 4, y = 7 }\nprint(p.x)",
+    "output": "4",
+    "pitfall": "An alias alone does not create a value.",
+    "challenge": "Describe a record with a string name field and construct one.",
+    "hint": "Define a type and then annotate a local.",
+    "solution": "type User = { name: string }\nlocal u: User = { name = \"Ada\" }\nprint(u.name)",
+    "related": [
+      "annotations",
+      "dictionary"
+    ]
+  },
+  {
+    "id": "union",
+    "section": "Types and errors",
+    "title": "Union types",
+    "syntax": "A | B",
+    "brief": "Accept values from either of two types.",
+    "technical": "Narrow a union by checking the runtime type before using operations specific to one member.",
+    "example": "local function show(x: number | string)\n    if type(x) == \"number\" then\n        print(x + 1)\n    else\n        print(x)\n    end\nend\nshow(4)",
+    "output": "5",
+    "pitfall": "Some operations work for only one branch of a union.",
+    "challenge": "Create an alias that accepts a string or a boolean.",
+    "hint": "Join the types with a vertical bar.",
+    "solution": "type Reply = string | boolean\nlocal result: Reply = true\nprint(result)",
+    "related": [
+      "optional",
+      "alias"
+    ]
+  },
+  {
+    "id": "cast",
+    "section": "Types and errors",
+    "title": "Type assertions",
+    "syntax": "value :: Type",
+    "brief": "Tell the checker how to treat an expression.",
+    "technical": "An assertion adjusts the static type when the types are compatible. It leaves the runtime value alone.",
+    "example": "local raw: any = 9\nlocal n = raw :: number\nprint(n + 1)",
+    "output": "10",
+    "pitfall": "A cast cannot parse numeric text.",
+    "challenge": "Assert that a known string stored as any is a string, then print its length.",
+    "hint": "Group the assertion in parentheses.",
+    "solution": "local s: any = \"Luau\"\nprint(#(s :: string))",
+    "related": [
+      "annotations",
+      "tonumber"
+    ]
+  },
+  {
+    "id": "assert",
+    "section": "Types and errors",
+    "title": "assert",
+    "syntax": "assert(value, message?) → value",
+    "brief": "Stop when an assumption fails.",
+    "technical": "A truthy value passes through. A falsey one raises an error using the optional message.",
+    "example": "local n = assert(tonumber(\"42\"), \"Expected a number\")\nprint(n)",
+    "output": "42",
+    "pitfall": "A zero value passes the check.",
+    "challenge": "Require a positive price before printing it.",
+    "hint": "Pass an explicit comparison to assert.",
+    "solution": "local price = 8\nassert(price > 0, \"Invalid price\")\nprint(price)",
+    "related": [
+      "error",
+      "pcall"
+    ]
+  },
+  {
+    "id": "error",
+    "section": "Types and errors",
+    "title": "error",
+    "syntax": "error(message, level?) → never",
+    "brief": "Raise an error deliberately.",
+    "technical": "The optional level selects the stack frame used for location information. Level zero suppresses that prefix.",
+    "example": "local ok, message = pcall(function()\n    error(\"Closed\", 0)\nend)\nprint(ok, message)",
+    "output": "false\tClosed",
+    "pitfall": "An unprotected error ends the current run.",
+    "challenge": "Raise a short custom error and print the protected status.",
+    "hint": "Place error inside a function given to pcall.",
+    "solution": "local ok = pcall(function()\n    error(\"Missing\")\nend)\nprint(ok)",
+    "related": [
+      "assert",
+      "pcall"
+    ]
+  },
+  {
+    "id": "pcall",
+    "section": "Types and errors",
+    "title": "Protected calls with pcall",
+    "syntax": "pcall(fn, ...) → success, results...",
+    "brief": "Run a function and handle a possible failure.",
+    "technical": "The first result signals success. Remaining results are the function results or the caught error.",
+    "example": "local ok, result = pcall(math.sqrt, 25)\nprint(ok, result)",
+    "output": "true\t5",
+    "pitfall": "Calling the function before passing it to pcall leaves that call unprotected.",
+    "challenge": "Capture a failed assertion and print the status.",
+    "hint": "Pass assert itself and false as separate arguments.",
+    "solution": "local ok = pcall(assert, false)\nprint(ok)",
+    "related": [
+      "error",
+      "call"
+    ]
+  },
+  {
+    "id": "accumulator",
+    "section": "Programming patterns",
+    "title": "Accumulator pattern",
+    "syntax": "total += value",
+    "brief": "Combine many inputs into a running result.",
+    "technical": "Initialize once before the loop. After each pass the total represents every value seen so far.",
+    "example": "local function arsenal(nums: { number })\n    local total = 0\n    for _, value in nums do\n        total += value\n    end\n    return total\nend\nprint(arsenal({ 1, 2, 3, 4, 5, 6 }))",
+    "output": "21",
+    "pitfall": "Returning nums sends back the original table. Return total to get the sum.",
+    "challenge": "Calculate the sum of 4, 6 and 10.",
+    "hint": "Keep total outside the loop and add each value.",
+    "solution": "local total = 0\nfor _, v in { 4, 6, 10 } do\n    total += v\nend\nprint(total)",
+    "related": [
+      "compound",
+      "iteration",
+      "return"
+    ]
+  },
+  {
+    "id": "counter",
+    "section": "Programming patterns",
+    "title": "Counters",
+    "syntax": "count += 1",
+    "brief": "Count how many times an event occurs.",
+    "technical": "Each qualifying event changes the count by exactly one, regardless of the event’s value.",
+    "example": "local count = 0\nfor i = 1, 6 do\n    if i % 2 == 0 then\n        count += 1\n    end\nend\nprint(count)",
+    "output": "3",
+    "pitfall": "Adding the item itself computes a sum.",
+    "challenge": "Count the positive numbers in {-2, 3, 0, 7}.",
+    "hint": "Increment only inside a positive test.",
+    "solution": "local n = 0\nfor _, v in { -2, 3, 0, 7 } do\n    if v > 0 then\n        n += 1\n    end\nend\nprint(n)",
+    "related": [
+      "accumulator",
+      "condition"
+    ]
+  },
+  {
+    "id": "nested",
+    "section": "Programming patterns",
+    "title": "Nested loops",
+    "syntax": "for … do for … do … end end",
+    "brief": "Repeat an inner loop for every outer item.",
+    "technical": "Two fixed loops with m and n iterations visit m times n pairs.",
+    "example": "for row = 1, 2 do\n    for col = 1, 2 do\n        print(row, col)\n    end\nend",
+    "output": "1\t1\n1\t2\n2\t1\n2\t2",
+    "pitfall": "Reusing the same index name hides the outer index.",
+    "challenge": "Count all cells in a 3 by 4 grid.",
+    "hint": "Increment one counter inside the inner loop.",
+    "solution": "local n = 0\nfor i = 1, 3 do\n    for j = 1, 4 do\n        n += 1\n    end\nend\nprint(n)",
+    "related": [
+      "numeric",
+      "nestedTable"
+    ]
+  },
+  {
+    "id": "early",
+    "section": "Programming patterns",
+    "title": "Early returns",
+    "syntax": "if invalid then return fallback end",
+    "brief": "Exit a function as soon as the answer is known.",
+    "technical": "A guard clause handles a special case before the main calculation.",
+    "example": "local function half(n: number)\n    if n < 0 then\n        return 0\n    end\n    return n / 2\nend\nprint(half(-2))",
+    "output": "0",
+    "pitfall": "A return inside a loop exits the entire function.",
+    "challenge": "Avoid division by zero by returning zero for a zero divisor.",
+    "hint": "Check the divisor before dividing.",
+    "solution": "local function ratio(a: number, b: number)\n    if b == 0 then\n        return 0\n    end\n    return a / b\nend\nprint(ratio(9, 0))",
+    "related": [
+      "return",
+      "condition"
+    ]
+  },
+  {
+    "id": "search",
+    "section": "Programming patterns",
+    "title": "Linear search",
+    "syntax": "for i, v in items do if v == target then return i end end",
+    "brief": "Scan a list until you find a match.",
+    "technical": "A match can end the search immediately. An absent target requires inspecting every item.",
+    "example": "local function find(\n    items: { number },\n    target: number\n): number?\n    for i, v in items do\n        if v == target then\n            return i\n        end\n    end\n    return nil\nend\nprint(find({ 4, 9, 3 }, 9))",
+    "output": "2",
+    "pitfall": "Reporting failure inside the loop skips later matches.",
+    "challenge": "Print the first index of 7 in {1, 7, 7}.",
+    "hint": "Stop the loop when the comparison succeeds.",
+    "solution": "for i, v in { 1, 7, 7 } do\n    if v == 7 then\n        print(i)\n        break\n    end\nend",
+    "related": [
+      "early",
+      "break"
+    ]
+  },
+  {
+    "id": "flag",
+    "section": "Programming patterns",
+    "title": "Boolean flags",
+    "syntax": "local found = false",
+    "brief": "Remember whether an event has happened.",
+    "technical": "A boolean variable carries a decision across iterations or blocks.",
+    "example": "local found = false\nfor _, n in { 1, -2, 3 } do\n    if n < 0 then\n        found = true\n    end\nend\nprint(found)",
+    "output": "true",
+    "pitfall": "Resetting the flag on each pass loses earlier matches.",
+    "challenge": "Check whether any score reaches 90 in {70, 94, 80}.",
+    "hint": "Only update the flag on success.",
+    "solution": "local passed = false\nfor _, n in { 70, 94, 80 } do\n    if n >= 90 then\n        passed = true\n    end\nend\nprint(passed)",
+    "related": [
+      "boolean",
+      "search"
+    ]
+  },
+  {
+    "id": "swap",
+    "section": "Programming patterns",
+    "title": "Swapping variables",
+    "syntax": "a, b = b, a",
+    "brief": "Exchange two values without a temporary name.",
+    "technical": "Parallel assignment evaluates both right-hand expressions before updating either target.",
+    "example": "local a, b = 2, 5\na, b = b, a\nprint(a, b)",
+    "output": "5\t2",
+    "pitfall": "Two separate assignments may overwrite the first value too soon.",
+    "challenge": "Reverse the first and last items in a three-element array.",
+    "hint": "Use indexed expressions on both sides.",
+    "solution": "local a = { 1, 2, 3 }\na[1], a[3] = a[3], a[1]\nprint(table.concat(a, \",\"))",
+    "related": [
+      "multiple",
+      "assign"
+    ]
+  },
+  {
+    "id": "recursion",
+    "section": "Programming patterns",
+    "title": "Recursion",
+    "syntax": "local function f(n) … f(n - 1) … end",
+    "brief": "Solve a problem by calling the same function on a smaller input.",
+    "technical": "A base case stops the calls. Each pending call keeps its own local state on the stack.",
+    "example": "local function sum(n: number): number\n    if n <= 0 then\n        return 0\n    end\n    return n + sum(n - 1)\nend\nprint(sum(4))",
+    "output": "10",
+    "pitfall": "Missing the base case can exhaust the stack.",
+    "challenge": "Calculate the factorial of 5 recursively.",
+    "hint": "Return 1 for n at most 1 and multiply by the smaller factorial otherwise.",
+    "solution": "local function factorial(n: number): number\n    if n <= 1 then\n        return 1\n    end\n    return n * factorial(n - 1)\nend\nprint(factorial(5))",
+    "related": [
+      "early",
+      "function"
+    ]
+  }
+]
