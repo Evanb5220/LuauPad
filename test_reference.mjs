@@ -79,7 +79,7 @@ for (const concept of [
   "return",
 ])
   assert(matches.concepts.includes(concept), concept);
-assert(!matches.concepts.includes("tableType"));
+assert.equal(scan(example, "{ number }").details[0].label, "Table type");
 assert.deepEqual(
   scan('local text = "🪴"; local v = 2; v += 3', "+=").concepts,
   ["compound"],

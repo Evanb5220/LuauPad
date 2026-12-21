@@ -11,6 +11,16 @@ end
 print("Average", total / rolls)
 ```
 
+## Syntax library and lookup
+
+Click the book in the toolbar to browse **76 offline topics** from first steps to intermediate programming patterns. Enter a word, function name or symbol such as `+=`, `~=` or `#` in Search. Open a topic to see the syntax, highlighted example, expected output, common mistake and practice challenge. Copy snippets into a script to try them. Hint and Solution open separately. Only the optional links to [Luau syntax](https://luau.org/syntax/), [types](https://luau.org/types/) and the [standard library](https://luau.org/library/) need a connection.
+
+- Drag the left edge to resize the sidebar. Use ↗ to expand into a tab and ↙ to dock again. The arrows navigate your reading history.
+- ☆ Save bookmarks a page. The star in the top bar filters the index. A− and A+ change the reference text size. Bookmarks, size and sidebar width persist with your session.
+- Select code and right-click **Look Up Syntax**, use the magnifier or press **Command + Shift + L** on macOS or **Ctrl + Shift + L** on Windows and Linux. With no selection the shortcut and magnifier use the current line. Hover a keyword for a definition.
+- Lookups parse the surrounding document locally, without running the script or sending its contents elsewhere. The results describe the selected code at lookup time. Expand Detailed breakdown for individual tokens with line numbers. Each result links to a topic. Repeat the lookup after edits.
+- Analysis uses the first 4,000 tokens overlapping a selection. Unfinished code can produce approximate roles. Possible patterns use rules and can miss a pattern or suggest one the author did not intend. Coverage focuses on the topics in the library.
+
 ## Editing and debugging
 
 Use Command on macOS or Control on Windows and Linux for the shortcuts below.
@@ -77,7 +87,11 @@ PYWEBVIEW_GUI=qt python dist/LuauPad/desktop.py
 
 Windows and Linux hosts are source builds pending testing on those platforms. For runner regression tests, run `python3 test_runner.py dist/LuauPad.app/Contents/MacOS/runner` or supply the path to dist/LuauPad/runner on Linux or runner.exe on Windows.
 
+To verify all example outputs, challenge solutions, diagnostics and lookup mappings, run `node test_reference.mjs dist/LuauPad.app/Contents/MacOS/runner` with the appropriate runner path.
+
 ## Source map
+
+- library.json holds the reference pages. reference.js handles browsing, search and navigation. lookup.hpp uses Luau’s parser and lexer, and lookup.js maps their results to concepts and patterns.
 
 - editor.js, guides.js, index.html and style.css implement the CodeMirror interface and the process message protocol.
 - runner.cpp hosts the official Luau compiler, VM, debugger and analysis frontend. Each analysis or execution uses a new process.
@@ -86,7 +100,7 @@ Windows and Linux hosts are source builds pending testing on those platforms. Fo
 
 ## Version control
 
-Stable releases live on `main`. Use `develop` for integration and branch from it for features. The first planned feature branch is `feature/syntax-library`. See [CHANGELOG.md](CHANGELOG.md) for release and recovery notes.
+Stable releases live on `main`. Use `develop` for integration and branch from it for features. The syntax reference was developed on `feature/syntax-library`. See [CHANGELOG.md](CHANGELOG.md) for release and recovery notes.
 
 - Show history with `git log --oneline --decorate --graph --all`.
 - Compare the recovered and current releases with `git diff v1.0.0 v1.1.0`.

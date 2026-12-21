@@ -1,5 +1,12 @@
 # LuauPad changelog
 
+## v1.2.0 — Syntax library and in-code lookup
+
+- Added 76 offline pages with syntax, copyable examples, expected outputs, common mistakes, related topics and official links.
+- Added a practice challenge to each page with separate hints and solutions.
+- Added a resizable sidebar, expanded tab, symbol search, persistent bookmarks, navigation history and independent reference text size.
+- Added keyword hover definitions and selection lookup using the official Luau parser. The detailed view groups tokens by line and separates possible patterns from detected concepts.
+
 ## v1.1.0 — Indentation guides
 
 - Added Classic, Color-coded and Off modes under Settings → Indentation guides.
