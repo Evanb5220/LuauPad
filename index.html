@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>LuauPad</title>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src data: 'self'; connect-src 'none'"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <strong
+        ><svg width="23" height="23" viewBox="0 0 24 24">
+          <path fill="var(--blue)" d="M1 6 18 1 23 18 6 23Z" />
+          <path fill="#172334" d="m8 7 3-1 2 7 4-1 1 3-7 2Z" /></svg
+        >LuauPad</strong
+      >
+      <div class="tools" id="files"></div>
+      <div class="tools" id="play"></div>
+      <div class="tools" id="steps"></div>
+      <div style="flex: 1"></div>
+      <div class="tools" id="options"></div>
+    </header>
+    <nav>
+      <div id="tabs"></div>
+      <button id="add" title="New tab">＋</button>
+    </nav>
+    <main>
+      <div id="editor"></div>
+      <aside hidden>
+        <h3>Variables</h3>
+        <div id="vars"></div>
+        <h3>Call stack</h3>
+        <div id="stack"></div>
+      </aside>
+    </main>
+    <div id="grip"></div>
+    <section>
+      <div id="bar">
+        <button class="selected" id="showOutput">Output</button
+        ><button id="problems">Problems</button>
+        <div style="flex: 1"></div>
+        <button id="clear">Clear</button><button id="fold">⌄</button>
+      </div>
+      <div id="log"></div>
+      <div hidden id="issues"></div>
+      <form hidden id="prompt">
+        <label for="answer"></label
+        ><input
+          id="answer"
+          autocomplete="off"
+          placeholder="Type a response and press Enter"
+        />
+      </form>
+    </section>
+    <footer>
+      <span id="status">Ready</span><span id="stats"></span>
+      <div style="flex: 1"></div>
+      <span id="cursor"></span><span id="spaces"></span><span>Luau</span>
+    </footer>
+    <dialog id="settings">
+      <form id="prefs">
+        <h2>Settings</h2>
+        <div id="fields"></div>
+        <div class="actions">
+          <button type="button" id="cancel">Cancel</button
+          ><button class="primary">Apply</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="close">
+      <h2>Save changes?</h2>
+      <p></p>
+      <div class="actions">
+        <button id="discard">Discard</button><button id="keep">Cancel</button
+        ><button id="saveClose" class="primary">Save</button>
+      </div>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>

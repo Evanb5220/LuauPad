@@ -1,0 +1,28 @@
+# Local dependencies, builds and installers
+node_modules/
+build/
+dist/
+*.app/
+*.zip
+*.bundle
+*.dmg
+*.exe
+*.o
+*.obj
+*.dSYM/
+
+# Python and test caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local settings and OS metadata
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example
+*.log

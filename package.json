@@ -1,0 +1,25 @@
+{
+  "name": "luaupad",
+  "version": "1.0.0",
+  "description": "Offline desktop Luau editor and debugger",
+  "scripts": {
+    "build": "python3 build.py"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/lint": "^6.9.8",
+    "@codemirror/search": "^6.7.3",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.3",
+    "@johnnymorganz/stylua-bin": "^2.7.0",
+    "@lezer/highlight": "^1.2.5",
+    "esbuild": "^0.28.2"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  },
+  "private": true
+}
