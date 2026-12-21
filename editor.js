@@ -1,3 +1,4 @@
+import { indentationGuides } from "./guides.js";
 import {
   EditorView,
   gutter,
@@ -44,6 +45,7 @@ const defs = [
   ["types", "Type hints on hover", true],
   ["folding", "Code folding", true],
   ["matching", "Match brackets", true],
+  ["guides", "Indentation guides", ["Classic", "Color-coded", "Off"]],
 ];
 let prefs = {},
   tabs = [],
@@ -230,7 +232,7 @@ function complete(ctx) {
     validFor: /^\w*$/,
   };
 }
-const lang = StreamLanguage.define({
+const lexer = {
   startState: () => ({ block: "", kind: "" }),
   token(s, state) {
     if (state.block) {
@@ -280,7 +282,8 @@ const lang = StreamLanguage.define({
     commentTokens: { line: "--" },
     closeBrackets: { brackets: ["(", "[", "{", "'", '"', "`"] },
   },
-});
+};
+const lang = StreamLanguage.define(lexer);
 const colors = syntaxHighlighting(
   HighlightStyle.define(
     [
@@ -350,6 +353,7 @@ function point(t, n) {
 function extensions(t) {
   return [
     setup(),
+    indentationGuides(prefs.guides, lexer),
     lang,
     colors,
     EditorState.tabSize.of(prefs.indent),

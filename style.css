@@ -432,3 +432,30 @@ input[type="number"] {
     display: none;
   }
 }
+:root {
+  --guide: #51555e;
+  --guide-active: #afb6c3;
+  --guide-violet: #c09bef;
+}
+:root[data-theme="Midnight"] {
+  --guide: #39465b;
+  --guide-active: #9aaecb;
+}
+:root[data-theme="Light"] {
+  --guide: #cfd3d9;
+  --guide-active: #727b87;
+  --guide-violet: #7742b3;
+}
+.cm-editor .cm-line.guided {
+  position: relative;
+}
+.cm-editor .cm-line.guided::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--guides);
+}
+#fields label:last-child {
+  grid-column: 1 / -1;
+}

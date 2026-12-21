@@ -37,6 +37,12 @@ Run executes the active tab, including unsaved edits. A running tab stays read-o
 
 Click a problem or runtime error to jump to the line. Drag the divider above Output to resize it. Settings include three themes, font, indentation, word wrap, typing aids and limits. Suggestions use a built-in list plus local names. Block completion and folding rely on the text and indentation.
 
+### Indentation guides
+
+Open Settings with Command + comma on Mac or Ctrl + comma on Windows and Linux. Choose **Indentation guides** and click **Apply**. Classic uses subtle gray lines and brightens the block containing the cursor. Color-coded uses a different color at each depth and a thicker line for the active block. Off hides the guides. The choice is saved across sessions.
+
+Guides follow indented Luau blocks and multiline tables, including blank lines. They use the opening line's indentation and skip outdented text. Incomplete or unusually formatted code can affect matching.
+
 ## Runtime and data
 
 The app uses Luau 0.680 with input(prompt?) added. It returns a string. Each run has a new VM, without Roblox objects, services or cross-tab imports. Use print for output. Execution time omits compilation, input waits and paused time. Peak memory measures Luau VM allocations only.
@@ -73,7 +79,17 @@ Windows and Linux hosts are source builds pending testing on those platforms. Fo
 
 ## Source map
 
-- editor.js, index.html and style.css implement the CodeMirror interface and the process message protocol.
+- editor.js, guides.js, index.html and style.css implement the CodeMirror interface and the process message protocol.
 - runner.cpp hosts the official Luau compiler, VM, debugger and analysis frontend. Each analysis or execution uses a new process.
 - Mac.swift and desktop.py handle native windows, dialogs, storage and child processes.
 - build.py, CMakeLists.txt and bundle.cjs assemble the application. Third-party notices are bundled under licenses.
+
+## Version control
+
+Stable releases live on `main`. Use `develop` for integration and branch from it for features. The first planned feature branch is `feature/syntax-library`. See [CHANGELOG.md](CHANGELOG.md) for release and recovery notes.
+
+- Show history with `git log --oneline --decorate --graph --all`.
+- Compare the recovered and current releases with `git diff v1.0.0 v1.1.0`.
+- Inspect the original in a separate folder with `git worktree add --detach ../LuauPad-original v1.0.0`. This leaves the current source and app in place.
+
+The local Git bundle is a point-in-time backup. To restore it in a fresh folder, run `git clone LuauPad-history.bundle LuauPad-restored` from the folder containing the bundle. Future commits require a fresh backup.
