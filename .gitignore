@@ -1,28 +1,108 @@
-# Local dependencies, builds and installers
+# macOS, Windows and Linux desktop metadata
+.DS_Store
+._*
+.Spotlight-V100/
+.Trashes/
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.directory
+.Trash-*/
+
+# Node dependencies, caches and logs
 node_modules/
-build/
-dist/
-*.app/
-*.zip
-*.bundle
-*.dmg
-*.exe
+.npm/
+.pnpm-store/
+.yarn/cache/
+.esbuild/
+coverage/
+*.log
+.npmrc
+
+# CMake and native build products
+/build*/
+/dist/
+/out/
+/cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+CMakeUserPresets.json
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+Testing/
+_deps/
+.ninja_*
+build.ninja
+/Makefile
 *.o
 *.obj
+*.a
+*.lib
+*.dylib
+*.dll
+*.so
+*.so.*
+*.exe
+*.pdb
 *.dSYM/
+*.app/
+*.ipa
+*.dmg
+*.pkg
+*.msi
+*.AppImage
+/runner
+/stylua
+/app.js
 
-# Python and test caches
+# Python environments and caches
 .venv/
+venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
 
-# Local settings and OS metadata
-.DS_Store
-Thumbs.db
+# Editors and IDEs
 .idea/
 .vscode/
+.vs/
+*.suo
+*.user
+*.swp
+*.swo
+*.xcuserstate
+xcuserdata/
+DerivedData/
+*.xcodeproj/
+*.xcworkspace/
+
+# Local credentials, editor state, backups and archives
 .env
 .env.*
 !.env.example
-*.log
+*.pem
+*.key
+*.p12
+*.pfx
+*.mobileprovision
+session.json
+window.json
+backup/
+backups/
+*.bundle
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.bak
+*.orig
+*.tmp
+*~

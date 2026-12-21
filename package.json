@@ -1,6 +1,7 @@
 {
   "name": "luaupad",
   "version": "1.2.0",
+  "license": "MIT",
   "description": "Offline desktop Luau editor and debugger",
   "scripts": {
     "build": "python3 build.py"

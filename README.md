@@ -1,73 +1,77 @@
 # LuauPad
 
-A small offline desktop editor for standalone Luau. Open LuauPad.app on Apple silicon, type a script and press Command + Enter. The ZIP contains the same app for copying to another Mac. The build is locally ad hoc signed and has no Apple notarization.
+**[v1.2.0](CHANGELOG.md) · Standalone Luau editor and debugger · [MIT](LICENSE)**
+
+LuauPad is a lightweight desktop app for practicing, running and debugging Luau without launching Roblox Studio. Write a few lines, set a breakpoint, or highlight unfamiliar syntax and look it up alongside your code.
+
+The editor runs locally. After the build, you can use the compiler, debugger and reference library offline. Autocomplete suggests names and signatures and closes brackets and blocks. It never generates code with AI.
+
+**Scope** — LuauPad runs standalone Luau. Roblox engine objects and services such as `Instance`, `game` and `Workspace` are unavailable.
+
+![LuauPad showing a selected summation function and its detected syntax in the sidebar](docs/images/syntax-lookup.png)
+
+## Try it
+
+After [building the app](#build-from-source), open a script tab and run this example with **F5** or **Command/Ctrl + Enter**.
 
 ```luau
-local rolls = tonumber(input("How many rolls?")) or 1000
-local total = 0
-for i = 1, rolls do
-    total += math.random(1, 6)
+local function sum(nums: {number}): number
+    local total = 0
+    for _, value in nums do
+        total += value
+    end
+    return total
 end
-print("Average", total / rolls)
+
+print(sum({1, 2, 3, 4, 5, 6})) -- 21
 ```
 
-## Syntax library and lookup
+Click the gutter beside `total += value` and run again. Step through the loop to see how `total` changes. Select the function, right-click and choose **Look Up Syntax** to explore iteration, compound assignment and the accumulator pattern.
 
-Click the book in the toolbar to browse **76 offline topics** from first steps to intermediate programming patterns. Enter a word, function name or symbol such as `+=`, `~=` or `#` in Search. Open a topic to see the syntax, highlighted example, expected output, common mistake and practice challenge. Copy snippets into a script to try them. Hint and Solution open separately. Only the optional links to [Luau syntax](https://luau.org/syntax/), [types](https://luau.org/types/) and the [standard library](https://luau.org/library/) need a connection.
+## Features
 
-- Drag the left edge to resize the sidebar. Use ↗ to expand into a tab and ↙ to dock again. The arrows navigate your reading history.
-- ☆ Save bookmarks a page. The star in the top bar filters the index. A− and A+ change the reference text size. Bookmarks, size and sidebar width persist with your session.
-- Select code and right-click **Look Up Syntax**, use the magnifier or press **Command + Shift + L** on macOS or **Ctrl + Shift + L** on Windows and Linux. With no selection the shortcut and magnifier use the current line. Hover a keyword for a definition.
-- Lookups parse the surrounding document locally, without running the script or sending its contents elsewhere. The results describe the selected code at lookup time. Expand Detailed breakdown for individual tokens with line numbers. Each result links to a topic. Repeat the lookup after edits.
-- Analysis uses the first 4,000 tokens overlapping a selection. Unfinished code can produce approximate roles. Possible patterns use rules and can miss a pattern or suggest one the author did not intend. Coverage focuses on the topics in the library.
+- **Edit** with CodeMirror 6, syntax highlighting, three themes, automatic indentation, bracket pairing, matching `end` insertion, code folding and StyLua formatting. Choose classic, color-coded or hidden indentation guides.
+- **Check code** as you type with live diagnostics, inferred types on hover and keyword definitions. Switch between tabs and restore unsaved edits, cursor positions and breakpoints when you reopen the app.
+- **Run** the active tab in a separate process using the official Luau compiler and VM. The interactive console adds `input(prompt?)`, which reads a line and returns a string. Try `print("Hello", input("Your name?"))`.
+- **Debug** with breakpoints, step into, step over, step out, local variable inspection and a call stack. Monitor execution time and peak VM memory. Set a timeout, memory and output limits, and a reminder for possible infinite loops.
+- **Learn** with a 76-page Syntax Library and in-code syntax lookup. Browse by difficulty, search by word or symbol, bookmark pages and reveal practice hints and solutions separately.
 
-## Editing and debugging
+## Syntax Library
 
-Use Command on macOS or Control on Windows and Linux for the shortcuts below.
+Open the book icon to dock the library beside your code or expand it into a tab. Each topic includes an explanation, syntax template, copyable example, expected output, common mistake, related topics, a practice challenge and a link to the official documentation.
 
-| Action | Shortcut |
+![Expanded Syntax Library with the accumulator example and expected output of 21](docs/images/syntax-library.png)
+
+Look Up Syntax uses Luau’s parser to read the surrounding script and explain the selected tokens by line. With no selection, use the magnifier or keyboard shortcut to inspect the current line. The lookup does not execute your code. Pattern recognition uses local rules. Only the optional external documentation links require internet access.
+
+## Platform status
+
+| Platform | Status |
 | --- | --- |
-| New, open, save | Mod + N, O, S |
-| Save as | Mod + Shift + S |
-| Close tab | Mod + W |
-| Find | Mod + F |
-| Settings | Mod + , |
-| Format with StyLua | Shift + Alt + F |
-| Run / continue | F5 or Mod + Enter |
-| Restart | Mod + Shift + Enter |
-| Stop | Shift + F5 |
-| Pause at the start | F6 |
-| Toggle a breakpoint | F9 or click to the left of a line number |
-| Step over / into / out | F10 / F11 / Shift + F11 |
-| Show completions | Ctrl + Space |
-
-On Macs with media keys, hold Fn for function keys. Press Escape to dismiss suggestions. Type a function header including its parentheses and press Enter to add a matching end. Type math. to browse functions. Hover a variable for its inferred type. Diagnostics default to strict analysis. Start a script with --!nonstrict to loosen checking.
-
-Run executes the active tab, including unsaved edits. A running tab stays read-only until execution ends. Place breakpoints on executable lines before running. While paused, select a frame to see its local variables and a short preview of table contents. The debugger operates at source-line granularity. It may skip repeated instructions on the same line. Globals, watches and expression evaluation are outside this version. A debug run is slower than a normal run.
-
-Click a problem or runtime error to jump to the line. Drag the divider above Output to resize it. Settings include three themes, font, indentation, word wrap, typing aids and limits. Suggestions use a built-in list plus local names. Block completion and folding rely on the text and indentation.
-
-### Indentation guides
-
-Open Settings with Command + comma on Mac or Ctrl + comma on Windows and Linux. Choose **Indentation guides** and click **Apply**. Classic uses subtle gray lines and brightens the block containing the cursor. Color-coded uses a different color at each depth and a thicker line for the active block. Off hides the guides. The choice is saved across sessions.
-
-Guides follow indented Luau blocks and multiline tables, including blank lines. They use the opening line's indentation and skip outdented text. Incomplete or unusually formatted code can affect matching.
-
-## Runtime and data
-
-The app uses Luau 0.680 with input(prompt?) added. It returns a string. Each run has a new VM, without Roblox objects, services or cross-tab imports. Use print for output. Execution time omits compilation, input waits and paused time. Peak memory measures Luau VM allocations only.
-
-The default VM limit is 64 MB. Output defaults to 2,000 lines with a secondary 4 MiB cap and long values truncated. A reminder after 5 seconds indicates a possible loop. Automatic timeout is off until configured. Stop terminates the runner process. Limits help with accidental runaway scripts. Only run code you trust.
-
-Session snapshots include file contents, unsaved edits, cursor positions, breakpoints, layout and settings. Save files explicitly to update the originals. Restored tabs show their snapshot, so reopen a file after external changes before saving over it. Session data is plain text in ~/Library/Application Support/LuauPad on macOS, %LOCALAPPDATA%/LuauPad on Windows or $XDG_CONFIG_HOME/LuauPad (default ~/.config/LuauPad) on Linux.
+| macOS on Apple silicon | Built and tested. Local builds are ad hoc signed and have no Apple notarization. |
+| Windows x64 | Python host source included. Build and runtime need Windows testing. |
+| Linux | Python host source included. Build and runtime need Linux testing. |
 
 ## Build from source
 
-Build on each target platform with Python 3.10+, Node 20+ with npm, CMake 3.21+ and a C++17 toolchain. Use Xcode and Swift on macOS, Visual Studio C++ Build Tools on Windows x64, or GCC/Clang on Linux. Internet access is required at build time. CMake fetches pinned Luau and JSON sources. npm ci installs the editor and formatter.
+Run these commands from the repository root. Use Python 3.10+, Node.js 20+ with npm, CMake 3.21+ and a C++17 toolchain. A first build needs network access. The [build script](build.py) runs `npm ci`, builds the runner with CMake, bundles the editor with esbuild and copies StyLua. [CMake](CMakeLists.txt) checks the downloaded Luau and JSON sources against pinned hashes.
 
-On macOS run `python3 build.py` and open dist/LuauPad.app. The finished Mac application runs without Python or Node.
+### macOS
 
-Windows x64 needs WebView2 and Python. From the source folder run
+Install Xcode with Swift and the command-line tools, then run
+
+```sh
+python3 build.py
+open dist/LuauPad.app
+```
+
+The resulting app runs without Python or Node.js installed.
+
+### Windows and Linux
+
+These steps follow the build script and are **pending platform verification**. Build on the target OS. The packaged Python host requires Python and pywebview at runtime.
+
+For Windows x64, use Visual Studio C++ Build Tools and WebView2. In PowerShell, run
 
 ```powershell
 py -m pip install pywebview==6.2.1
@@ -75,7 +79,7 @@ py build.py
 py dist/LuauPad/desktop.py
 ```
 
-Linux needs Python with a WebKitGTK or Qt WebEngine backend. For a Qt environment with the required desktop system libraries run
+For Linux, use GCC or Clang. This example assumes a Qt-capable desktop. The system packages for Qt WebEngine depend on your distribution.
 
 ```sh
 python3 -m venv .venv
@@ -85,25 +89,65 @@ python build.py
 PYWEBVIEW_GUI=qt python dist/LuauPad/desktop.py
 ```
 
-Windows and Linux hosts are source builds pending testing on those platforms. For runner regression tests, run `python3 test_runner.py dist/LuauPad.app/Contents/MacOS/runner` or supply the path to dist/LuauPad/runner on Linux or runner.exe on Windows.
+### Tests
 
-To verify all example outputs, challenge solutions, diagnostics and lookup mappings, run `node test_reference.mjs dist/LuauPad.app/Contents/MacOS/runner` with the appropriate runner path.
+After building on macOS, run
 
-## Source map
+```sh
+python3 test_runner.py dist/LuauPad.app/Contents/MacOS/runner
+node test_reference.mjs dist/LuauPad.app/Contents/MacOS/runner
+```
 
-- library.json holds the reference pages. reference.js handles browsing, search and navigation. lookup.hpp uses Luau’s parser and lexer, and lookup.js maps their results to concepts and patterns.
+The first suite exercises execution, input, errors, limits and debugging. The second checks reference examples, outputs, solutions, diagnostics and selection lookup. For other platforms, the runner path is `dist/LuauPad/runner` on Linux or `dist/LuauPad/runner.exe` on Windows.
 
-- editor.js, guides.js, index.html and style.css implement the CodeMirror interface and the process message protocol.
-- runner.cpp hosts the official Luau compiler, VM, debugger and analysis frontend. Each analysis or execution uses a new process.
-- Mac.swift and desktop.py handle native windows, dialogs, storage and child processes.
-- build.py, CMakeLists.txt and bundle.cjs assemble the application. Third-party notices are bundled under licenses.
+## Architecture
 
-## Version control
+| Component | Implementation |
+| --- | --- |
+| Editor | JavaScript, HTML and CSS with CodeMirror 6. [editor.js](editor.js) manages tabs, commands and runtime messages. |
+| Compiler, analysis and debugging | [runner.cpp](runner.cpp) embeds the official Luau 0.680 compiler, VM and type checker. Execution and analysis run in separate child processes. |
+| Syntax reference | [lookup.hpp](lookup.hpp) uses the C++ parser and lexer. [lookup.js](lookup.js) maps results to concepts and possible patterns. [reference.js](reference.js) displays the [structured JSON pages](library.json). |
+| Desktop hosts | [Swift and WebKit](Mac.swift) on macOS and [Python and pywebview](desktop.py) on Windows and Linux handle windows, file dialogs, sessions and child processes. |
+| Tooling | StyLua for formatting, CMake for C++, npm and esbuild for the editor, Git for version history. |
 
-Stable releases live on `main`. Use `develop` for integration and branch from it for features. The syntax reference was developed on `feature/syntax-library`. See [CHANGELOG.md](CHANGELOG.md) for release and recovery notes.
+## Shortcuts
 
-- Show history with `git log --oneline --decorate --graph --all`.
-- Compare the recovered and current releases with `git diff v1.0.0 v1.1.0`.
-- Inspect the original in a separate folder with `git worktree add --detach ../LuauPad-original v1.0.0`. This leaves the current source and app in place.
+Use Command on macOS or Ctrl on Windows and Linux for Mod. On Macs with media keys, hold Fn for function keys.
 
-The local Git bundle is a point-in-time backup. To restore it in a fresh folder, run `git clone LuauPad-history.bundle LuauPad-restored` from the folder containing the bundle. Future commits require a fresh backup.
+| Action | Shortcut |
+| --- | --- |
+| New, open, save | Mod + N, O, S |
+| Save as / close tab | Mod + Shift + S / Mod + W |
+| Find / settings | Mod + F / Mod + , |
+| Look Up Syntax | Mod + Shift + L |
+| Format | Shift + Alt + F |
+| Run / continue | F5 or Mod + Enter |
+| Restart / stop | Mod + Shift + Enter / Shift + F5 |
+| Pause at the start | F6 |
+| Toggle breakpoint | F9 |
+| Step over / into / out | F10 / F11 / Shift + F11 |
+| Show completions | Ctrl + Space |
+
+## Known limitations and local data
+
+- Each run starts a fresh VM. Scripts cannot import other tabs. Only run code you trust. The execution controls help with runaway scripts but do not guarantee isolation from hostile code.
+- The VM memory limit defaults to 64 MB. Output defaults to 2,000 lines with a secondary 4 MiB cap. The five-second reminder does not stop execution. Automatic timeout is off by default.
+- Time excludes compilation, input waits and pauses. Memory reports VM allocations only. The line-based debugger can skip repeated instructions on a single line and shows local variables with short table previews.
+- Lookup covers the first 4,000 tokens in a selection. Incomplete code can affect matching. Pattern suggestions can be wrong. Indentation guides and folding depend on source layout.
+- Session snapshots store plain-text file contents, paths and unsaved edits. Save explicitly to update the original file. Check for external changes before saving a restored tab.
+
+| Platform | Session directory |
+| --- | --- |
+| macOS | `~/Library/Application Support/LuauPad` |
+| Windows | `%LOCALAPPDATA%/LuauPad` |
+| Linux | `$XDG_CONFIG_HOME/LuauPad` or `~/.config/LuauPad` |
+
+## Development and roadmap
+
+I designed and directed LuauPad as a personal tool for learning to program independently. I used Codex for implementation help, including writing code and tests.
+
+The stable branch is `main`. See the [changelog](CHANGELOG.md) for version history and how the first two snapshots were recovered. Next priorities are testing the Windows and Linux builds and documenting platform prerequisites. Possible improvements include automated cross-platform build checks, richer variable inspection and broader pattern coverage.
+
+## License
+
+LuauPad is available under the [MIT License](LICENSE). Dependencies retain their own licenses. See [third-party notices](THIRD_PARTY.txt) and the license files included by the build.
